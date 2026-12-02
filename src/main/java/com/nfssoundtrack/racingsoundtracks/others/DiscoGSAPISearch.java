@@ -32,6 +32,7 @@ public class DiscoGSAPISearch {
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
         //needed as in guides from discogs
         headers.add("user-agent", "NFSSoundtrack/1.0 +https://nfssoundtrack.com");
+        //headers.add("Authorization", "token");
         Properties properties = new Properties();
         InputStream inputStream =
                 DiscoGSAPISearch.class.getClassLoader().getResourceAsStream("application.properties");

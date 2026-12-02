@@ -55,6 +55,9 @@ public class AuthorService {
     @Value("${discogs.secret}")
     private String discogsSecret;
 
+    @Value("${discogs.token}")
+    private String discogsToken;
+
     @Value("${admin.discord.id}")
     private String adminId;
 
@@ -314,6 +317,7 @@ public class AuthorService {
                     .queryParam("secret", discogsSecret)
                     .queryParam("per_page", 5)
                     .queryParam("page", 1);
+
             HttpEntity<String> response1 = restTemplate.exchange(
                     builder.toUriString(),
                     HttpMethod.GET, entity, String.class);
@@ -419,6 +423,7 @@ public class AuthorService {
     private HttpEntity<String> entityToGet() {
         HttpHeaders headers = new HttpHeaders();
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("Authorization", "Discogs token="+discogsToken);
         headers.add("user-agent", "NFSSoundtrack/1.0 +https://nfssoundtrack.com");
         return new HttpEntity<>("parameters", headers);
     }
