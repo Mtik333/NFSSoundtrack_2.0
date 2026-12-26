@@ -206,13 +206,15 @@ public class JustSomeHelper {
         return entry;
     }
 
-    public static Lyrics getLrcLibLyrics(Song song) {
+    public static Lyrics getLrcLibLyrics(Song song, String lrcLib, String lrcKey) {
         try {
             RestTemplate restTemplate = new RestTemplate();
             String lrcLibUrl = "https://lrclib.net/api/search";
             HttpHeaders headers = new HttpHeaders();
             headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
             headers.add("user-agent", "RacingSoundtracks v1.0 (https://racingsoundtracks.com)");
+            headers.add("Lrclib-App-Id", lrcLib);
+            headers.add("Lrclib-Api-Key", lrcKey);
             HttpEntity<String> entity = new HttpEntity<>("parameters", headers);
             UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(lrcLibUrl)
                     .queryParam("track_name", URLEncoder.encode(

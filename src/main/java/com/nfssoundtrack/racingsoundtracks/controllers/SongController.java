@@ -138,7 +138,8 @@ public class SongController  {
     public String fetchLyrics(@PathVariable("songId") int songId) throws ResourceNotFoundException {
         Song song = baseController.getSongService().findById(songId)
                 .orElseThrow(() -> new ResourceNotFoundException("No song " + "found with id " + songId));
-        Lyrics lyrics = JustSomeHelper.getLrcLibLyrics(song);
+        Lyrics lyrics = JustSomeHelper.getLrcLibLyrics(song, baseController.getLrcLibId(),
+                baseController.getLrcLibKey());
         if (lyrics!=null){
             String content = lyrics.getContent();
             content = content.replace("\n","<br>");

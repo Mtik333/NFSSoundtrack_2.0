@@ -42,6 +42,20 @@ public class BaseControllerWithErrorHandling implements ErrorController {
     @Value("${changelog.id}")
     private String changeLogId;
 
+    @Value("${lrclib.appid}")
+    private String lrcLibId;
+
+    @Value("${lrclib.apikey}")
+    private String lrcLibKey;
+
+    public String getLrcLibKey() {
+        return lrcLibKey;
+    }
+
+    public String getLrcLibId() {
+        return lrcLibId;
+    }
+
     private TextChannel channelForChangelog;
     static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS");
 

@@ -833,7 +833,8 @@ public class SongSubgroupController {
                 logger.error("lyrics already there");
                 continue;
             }
-            Lyrics lyrics = JustSomeHelper.getLrcLibLyrics(song);
+            Lyrics lyrics = JustSomeHelper.getLrcLibLyrics(song, baseController.getLrcLibId(),
+                    baseController.getLrcLibKey());
             if (lyrics == null) {
                 logger.error("no lyrics found");
                 continue;
